@@ -1,7 +1,7 @@
 ---
 title: bridgey
 type: moc
-parent: "[[Repos]]"
+parent: "[[Areas/Agent Ecosystem/Agent Ecosystem|Agent Ecosystem]]"
 aliases: [bridgey]
 author: wils
 created: 2026-04-27
@@ -16,33 +16,19 @@ tags:
 > [!abstract] What this is
 > Inter-agent communication for Claude Code via the A2A protocol — each instance becomes both an A2A client and server, forming a mesh for multi-agent collaboration.
 
-Lives at `~/projects/markets/bridgey/` and surfaces into the vault via Folder Bridge at `Resources/Repos/markets/bridgey`. The core plugin handles agent registration and message routing; companion plugins add Discord integration and Coolify-based deployment. Application code (daemon, channel server, Discord bot) lives in `apps/` with per-app package.json + esbuild configs; the `plugins/` directories carry only Claude Code surfaces (skills, hooks, MCP config, manifests), so the version-keyed plugin cache stays small.
+The core plugin handles agent registration and message routing; companion plugins add Discord integration and Coolify-based deployment. Application code lives in `apps/`; `plugins/` carries the agent surfaces.
 
 Key sub-areas: the `bridgey` core plugin (a single consolidated `bridgey` lifecycle skill — setup, status, add-agent, tailscale — with per-topic reference files, replacing the five separate skills it started as), `bridgey-discord` (access + configure), and `bridgey-deploy` (deploy, remote-status, sync — the `coolify` skill has relocated to `core/infra`).
 
 ## Quick start
 
-- [[Resources/Repos/markets/bridgey/CLAUDE|CLAUDE]] — harness rules and conventions
-- [[Resources/Repos/markets/bridgey/README|README]] — public overview
+- [[Areas/Agent Ecosystem/Systems/bridgey/README|README]] — public overview
 
 ## Plugins
 
-- [[Resources/Repos/markets/bridgey/plugins/bridgey/bridgey|bridgey]]
-- [[Resources/Repos/markets/bridgey/plugins/bridgey-deploy/bridgey-deploy|bridgey-deploy]]
-- [[Resources/Repos/markets/bridgey/plugins/bridgey-discord/bridgey-discord|bridgey-discord]]
-
-## Knowledge map
-
-```folder-overview
-title: ""
-showTitle: false
-depth: 3
-includeTypes: [folder, markdown]
-style: list
-sortBy: name
-sortByAsc: true
-showFolderNotes: false
-```
+- [[Areas/Agent Ecosystem/Systems/bridgey/plugins/bridgey/bridgey|bridgey]]
+- [[Areas/Agent Ecosystem/Systems/bridgey/plugins/bridgey-deploy/bridgey-deploy|bridgey-deploy]]
+- [[Areas/Agent Ecosystem/Systems/bridgey/plugins/bridgey-discord/bridgey-discord|bridgey-discord]]
 
 ## Three plugins, one daemon
 
@@ -84,5 +70,5 @@ julia and bob live on [[Areas/Infrastructure/Devices/Remote/cloud/cloud|cloud]] 
 
 ## See also
 
-- [[Repos]]
+- [[Areas/Agent Ecosystem/Agent Ecosystem|Agent Ecosystem]]
 - [[Areas/Personas/Personas|Personas]]

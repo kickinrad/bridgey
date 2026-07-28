@@ -1,7 +1,7 @@
 ---
 title: bridgey-deploy
 type: moc
-area: "[[bridgey]]"
+area: "[[Areas/Agent Ecosystem/Systems/bridgey/bridgey|bridgey]]"
 author: wils
 created: 2026-04-27
 tags:
@@ -19,10 +19,10 @@ tags:
 
 ### Skills
 
-- [[Resources/Repos/markets/bridgey/plugins/bridgey-deploy/skills/deploy/SKILL|deploy]]
-- [[Resources/Repos/markets/bridgey/plugins/bridgey-deploy/skills/remote-status/SKILL|remote-status]]
-- [[Resources/Repos/markets/bridgey/plugins/bridgey-deploy/skills/sync/SKILL|sync]]
+- [[Areas/Agent Ecosystem/Systems/bridgey/plugins/bridgey-deploy/skills/deploy/SKILL|deploy]]
+- [[Areas/Agent Ecosystem/Systems/bridgey/plugins/bridgey-deploy/skills/remote-status/SKILL|remote-status]]
+- [[Areas/Agent Ecosystem/Systems/bridgey/plugins/bridgey-deploy/skills/sync/SKILL|sync]]
 
-The `coolify` skill relocated to `core/infra` — see [[Areas/Claude Ecosystem/Marketplaces/core/plugins/infra/skills/coolify/SKILL|coolify]].
+The `coolify` skill relocated to `core/infra` — see [[Areas/Agent Ecosystem/Components/core/plugins/infra/skills/coolify/SKILL|coolify]].
 
-See [[Resources/Repos/markets/bridgey/bridgey|bridgey]] for the parent repo overview.
+See [[Areas/Agent Ecosystem/Systems/bridgey/bridgey|bridgey]] for the parent repo overview.

@@ -1,7 +1,7 @@
 ---
 title: bridgey
 type: moc
-area: "[[bridgey]]"
+area: "[[Areas/Agent Ecosystem/Systems/bridgey/bridgey|bridgey]]"
 author: wils
 created: 2026-04-27
 updated: 2026-05-06
@@ -18,12 +18,12 @@ tags:
 
 ## Files
 
-- [[Resources/Repos/markets/bridgey/plugins/bridgey/CLAUDE|CLAUDE]] — plugin harness instructions
+- [[Areas/Agent Ecosystem/Systems/bridgey/plugins/bridgey/CLAUDE|CLAUDE]] — plugin harness instructions
 
 ## Components
 
 ### Skills
 
-- [[Resources/Repos/markets/bridgey/plugins/bridgey/skills/bridgey/SKILL|bridgey]] — single lifecycle skill (setup, status, agents, tailscale)
+- [[Areas/Agent Ecosystem/Systems/bridgey/plugins/bridgey/skills/bridgey/SKILL|bridgey]] — single lifecycle skill (setup, status, agents, tailscale)
 
-See [[Resources/Repos/markets/bridgey/bridgey|bridgey]] for the parent repo overview.
+See [[Areas/Agent Ecosystem/Systems/bridgey/bridgey|bridgey]] for the parent repo overview.

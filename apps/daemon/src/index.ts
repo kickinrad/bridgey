@@ -13,6 +13,7 @@ import { isTrustedNetwork } from './auth.js';
 import { isProcessAlive } from './registry.js';
 import type { BridgeyConfig } from './types.js';
 import { BridgeyConfigSchema } from './schemas.js';
+import { parseConfig } from './config.js';
 
 const HOME = homedir();
 const BRIDGEY_DIR = join(HOME, '.bridgey');
@@ -83,7 +84,9 @@ function findConfig(explicitPath?: string): BridgeyConfig | null {
     if (existsSync(candidate)) {
       try {
         const raw = readFileSync(candidate, 'utf-8');
-        const parsed = BridgeyConfigSchema.safeParse(JSON.parse(raw));
+        const parsed = BridgeyConfigSchema.safeParse(
+          parseConfig(raw, process.env.BRIDGEY_TOKEN),
+        );
         if (!parsed.success) {
           console.error(`Invalid config at ${candidate}: ${parsed.error.message}`);
           return null;

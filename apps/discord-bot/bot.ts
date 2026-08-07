@@ -1,6 +1,7 @@
 #!/usr/bin/env bun
 import {
   Client,
+  Events,
   GatewayIntentBits,
   Partials,
   ButtonBuilder,
@@ -741,7 +742,7 @@ client.on("messageCreate", async (msg: Message) => {
 
 // --- Startup ---
 
-client.once("ready", () => {
+client.once(Events.ClientReady, () => {
   console.error(`Discord bot connected as ${client.user?.tag}`);
   // Register the callback with every daemon we route to, so each can reach the
   // bot for replies. Each registration retries independently with backoff

@@ -15,7 +15,7 @@ import type { BridgeyConfig } from './types.js';
  *
  * Returns null on invalid JSON or a non-object payload.
  */
-export function parseConfig(raw: string): BridgeyConfig | null {
+export function parseConfig(raw: string, runtimeToken?: string): BridgeyConfig | null {
   let obj: unknown;
   try {
     obj = JSON.parse(raw);
@@ -30,6 +30,7 @@ export function parseConfig(raw: string): BridgeyConfig | null {
   const c = obj as Partial<BridgeyConfig>;
   return {
     ...c,
+    ...(runtimeToken ? { token: runtimeToken } : {}),
     agents: Array.isArray(c.agents) ? c.agents : [],
   } as BridgeyConfig;
 }

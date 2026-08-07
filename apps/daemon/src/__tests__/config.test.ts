@@ -29,6 +29,15 @@ describe('BridgeyConfigSchema — allowed_tools', () => {
 });
 
 describe('parseConfig', () => {
+  it('uses the runtime token instead of requiring a secret in JSON', () => {
+    const config = parseConfig(
+      JSON.stringify({ name: 'bob', port: 8094 }),
+      'runtime-secret',
+    );
+
+    expect(config!.token).toBe('runtime-secret');
+  });
+
   it('passes a complete config through with agents intact', () => {
     const config = parseConfig(FULL_CONFIG);
     expect(config).not.toBeNull();

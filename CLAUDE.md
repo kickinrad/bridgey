@@ -68,7 +68,7 @@ plugins/
 │   └── CLAUDE.md          # Plugin-level instructions for CC — no SessionStart hook; the hub daemon and tailnet scan run under systemd user units (bridgey-hub.service, bridgey-tailscan.timer), not the plugin
 ├── bridgey-discord/
 │   ├── .claude-plugin/    # plugin.json
-│   ├── hooks/             # SessionStart (dep auto-install into apps/discord-bot/) + bot health check
+│   ├── hooks/             # Read-only SessionStart dependency, bundle, and bot-health preflight
 │   ├── skills/            # access, configure
 │   └── CLAUDE.md          # Plugin-level instructions
 ├── bridgey-deploy/

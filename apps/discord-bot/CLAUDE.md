@@ -17,14 +17,19 @@ Discord Gateway <-> Bot Process <-HTTP-> Bridgey Daemon <-push-> Channel Server 
 ## Running
 
 ```bash
-# Start the bot (requires DISCORD_BOT_TOKEN env var)
-cd apps/discord-bot && npm start
+# Build explicitly in the source checkout.
+npm install --prefix apps/discord-bot
+npm run build --prefix apps/discord-bot
 
-# Or from 1Password (per-persona item in the Automation vault, e.g. DISCORD_BOT_JULIA_TOKEN):
-DISCORD_BOT_TOKEN=$(OP_SERVICE_ACCOUNT_TOKEN="$(cat ~/.config/op/luna.token)" op read "op://Automation/DISCORD_BOT_<NAME>_TOKEN/value") npm start
+# Development only: inject DISCORD_BOT_TOKEN at the execution boundary, then
+# run in the foreground. Persistent execution belongs to the owning supervisor
+# or container deployment.
+npm start --prefix apps/discord-bot
 ```
 
-Dependencies are auto-installed on first Claude Code session via the `bridgey-discord` plugin's SessionStart hook.
+The `bridgey-discord` plugin's SessionStart hook is a read-only preflight. If it
+reports missing dependencies, install them explicitly with
+`npm install --omit=dev --prefix apps/discord-bot`.
 The bot runs from `dist/bot.js` (esbuild bundle, discord.js/zod external). The Claude Code control surface (skills, hooks, manifest) lives separately at `plugins/bridgey-discord/`.
 
 ## Files

@@ -1,74 +1,51 @@
 ---
 name: configure
-description: Set up the Discord bot — configure token, daemon URL, guild channels. Use when user says "configure discord", "set discord token", "discord setup", "discord bot setup".
+description: Configure or repair the Bridgey Discord transport, including its credential reference, routing, guild access, build, and supervised runtime.
+cites:
+  - "[[Infrastructure/Security/Credential Management|Credential Management]]"
+  - "[[Infrastructure/Security/Using 1Password|Using 1Password]]"
 ---
 
-# Discord Bot Configuration
+# Configure Bridgey Discord
 
-Configure the bridgey-discord transport adapter.
+Configure the transport without moving secrets into prompts, files, logs, or
+ad-hoc background processes.
 
-## Token Setup
+## Procedure
 
-The bot reads `DISCORD_BOT_TOKEN` from the environment (not auto-loaded from a file). Recommended: store in the 1Password `Automation` vault and read inline. Each persona runs its own bot with its own token, stored as the item `DISCORD_BOT_<NAME>_TOKEN` (e.g. `DISCORD_BOT_JULIA_TOKEN`).
+1. Read `apps/discord-bot/config.ts` from the owning Bridgey repository. Treat
+   its Zod schema as the configuration authority; do not copy a second schema
+   into this skill.
+2. Inspect `~/.bridgey/discord.config.json`, the intended daemon or persona
+   route, the owning supervisor or deployment, and the local `/health` result.
+   Report missing state before changing it.
+3. For credential work, read [[Infrastructure/Security/Using 1Password|Using
+   1Password]]. Never accept a Discord token in the prompt. Store machine
+   credentials in the `Automation` vault and inject the referenced value into
+   the environment named by `token_env` at the supervisor or deployment
+   boundary.
+4. Reconcile only the requested configuration:
+   - `daemon_url` is the fallback Bridgey daemon.
+   - `routes` maps a channel or persona name to a daemon URL and persona.
+   - `guilds` owns allowed channels, mention policy, and sender restrictions.
+   - `dm_policy` is `pairing`, `allowlist`, or `disabled`.
+   - `callback_url` must be reachable by the daemon; container deployments use
+     the container hostname rather than localhost.
+5. Install dependencies and build explicitly in the source checkout when the
+   preflight reports them missing:
 
-If `$ARGUMENTS` contains a bot token (long alphanumeric string):
-1. Store it: give Wils the exact command and wait — `op item create --vault Automation --category "API Credential" --title DISCORD_BOT_<NAME>_TOKEN value=<token>` (Wils pastes the token himself)
-2. Confirm the item was saved (never display the actual token): `OP_SERVICE_ACCOUNT_TOKEN="$(cat ~/.config/op/luna.token)" op read "op://Automation/DISCORD_BOT_<NAME>_TOKEN/value" >/dev/null; echo $?`
-3. Show how to start: `DISCORD_BOT_TOKEN=$(OP_SERVICE_ACCOUNT_TOKEN="$(cat ~/.config/op/luna.token)" op read "op://Automation/DISCORD_BOT_<NAME>_TOKEN/value") npm start`
+   ```bash
+   npm install --omit=dev --prefix apps/discord-bot
+   npm run build --prefix apps/discord-bot
+   ```
 
-If no arguments provided, show status:
-- Check the `op read` exit-code probe above (never print the value)
-- Check if `DISCORD_BOT_TOKEN` env var is currently set
-- Show current config from `~/.bridgey/discord.config.json`
+   Use the owning systemd or container deployment for persistent execution.
+   Run `npm start` in the foreground only for an explicitly requested
+   development session.
+6. Restart or redeploy only the owning runtime, then verify the dependent
+   operation: `/health` succeeds, the transport registers with the intended
+   daemon, and one authorized test message reaches its intended persona.
 
-## Configuration
-
-Config file: `~/.bridgey/discord.config.json`
-
-Default config structure:
-```json
-{
-  "token_env": "DISCORD_BOT_TOKEN",
-  "daemon_url": "http://localhost:8091",
-  "port": 8094,
-  "dm_policy": "pairing",
-  "guilds": {}
-}
-```
-
-Create this file if it doesn't exist when configuring.
-
-`daemon_url` defaults to the host hub daemon (`http://localhost:8091`). Production persona bots point at their persona spoke's URL instead — Docker service name + spoke port (e.g. `http://bridgey-julia:8092`).
-
-## Guild Channel Setup
-
-Guide the user through adding guild channels:
-1. Get the guild/server ID (right-click server name in Discord -> Copy Server ID, requires Developer Mode)
-2. Get channel IDs (right-click channel -> Copy Channel ID)
-3. Add to config under `guilds`:
-```json
-{
-  "guilds": {
-    "<guild_id>": {
-      "channels": ["<channel_id_1>", "<channel_id_2>"],
-      "require_mention": true,
-      "allow_from": []
-    }
-  }
-}
-```
-
-## Starting the Bot
-
-After configuration, tell the user:
-- Start: `cd ~/projects/markets/bridgey/apps/discord-bot && DISCORD_BOT_TOKEN=$(OP_SERVICE_ACCOUNT_TOKEN="$(cat ~/.config/op/luna.token)" op read "op://Automation/DISCORD_BOT_<NAME>_TOKEN/value") npm start`
-- The bot runs from `dist/bot.js` (esbuild bundle) with discord.js/zod as external deps
-- The bot will register as a transport with the bridgey daemon automatically
-
-### Dependency auto-install
-
-Dependencies (discord.js, zod) are auto-installed on first Claude Code session via the SessionStart hook. If the bot fails with a missing module error:
-
-1. Check if `node_modules/discord.js` exists in `~/projects/markets/bridgey/apps/discord-bot/`
-2. If missing, run manually: `npm install --omit=dev --prefix ~/projects/markets/bridgey/apps/discord-bot`
-3. If `dist/bot.js` is missing, rebuild: `cd ~/projects/markets/bridgey/apps/discord-bot && npm run build`
+Return changed references and configuration fields, runtime owner, verification
+evidence, and any blocked credential or deployment boundary. Never return a
+credential value.

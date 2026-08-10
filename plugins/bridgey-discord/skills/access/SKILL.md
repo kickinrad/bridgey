@@ -1,46 +1,36 @@
 ---
 name: access
-description: Manage Discord sender access — allow/deny senders, set DM policy. Use when user says "discord access", "allow discord user", "deny discord user", "discord pairing".
+description: Review or change Bridgey Discord sender access, DM policy, pairing, and guild channel gates.
 ---
 
-# Discord Access Management
+# Bridgey Discord Access
 
-Manage who can send messages through the Discord transport.
+Manage the transport gate without changing Discord credentials or unrelated
+Bridgey routing.
 
-## Pairing Flow
+## Procedure
 
-When a new Discord user sends a DM with `dm_policy: "pairing"`, the bot sends a pairing request through the bridgey daemon. The bridgey MCP server triggers an **elicitation dialog** — you'll see an inline approve/decline prompt in your Claude session. No codes or manual commands needed.
+1. Parse the requested branch: inspect, approve/add sender, remove sender,
+   change DM policy, or reconcile a guild channel gate.
+2. Read both authorities before mutation:
+   - `~/.bridgey/discord/access.json` owns `allowed_senders`.
+   - `~/.bridgey/discord.config.json` owns `dm_policy` and `guilds`.
+   The runtime schema and gate semantics live in
+   `apps/discord-bot/config.ts` and `apps/discord-bot/gate.ts`.
+3. Prefer the live pairing elicitation for an unknown DM sender when
+   `dm_policy` is `pairing`. A manual allowlist edit requires the exact numeric
+   Discord user ID.
+4. Preview the smallest JSON change. Preserve every unrelated field and reject
+   malformed IDs or an invalid policy outside `pairing`, `allowlist`, and
+   `disabled`.
+5. After approval, write valid JSON atomically. Keep the state directory mode
+   `700` and `access.json` mode `600`.
+6. Restart the owning bot only when configuration—not merely
+   `allowed_senders`—changed. Verify the resulting gate:
+   - an allowed DM sender passes;
+   - a removed or denied sender is rejected;
+   - guild traffic still requires an opted-in channel and any configured
+     mention or sender restriction.
 
-If elicitation isn't available (e.g. orchestrator mode), use `allow <user_id>` below.
-
-## Commands
-
-Parse `$ARGUMENTS` to determine the action:
-
-### `allow <user_id>`
-Directly add a Discord user ID to the allowlist:
-1. Read `~/.bridgey/discord/access.json` (create if missing: `{"allowed_senders":[]}`)
-2. Add the user ID to `allowed_senders` if not already present
-3. Write back with mode 600
-
-### `deny <user_id>` or `remove <user_id>`
-Remove a user from the allowlist:
-1. Read `~/.bridgey/discord/access.json`
-2. Remove the user ID from `allowed_senders`
-3. Write back
-
-### `policy <pairing|allowlist|disabled>`
-Update the DM policy in `~/.bridgey/discord.config.json`:
-1. Read the config file
-2. Update `dm_policy` to the specified value
-3. Write back
-4. Note: bot needs restart for policy changes to take effect
-
-### `list`
-Show current access config:
-1. Read and display `~/.bridgey/discord/access.json` (allowed senders)
-2. Read and display dm_policy from `~/.bridgey/discord.config.json`
-3. Show guild channel configurations if any
-
-### No arguments
-Show current access status summary and list available commands.
+Return the action, affected IDs or policy names, file paths, restart decision,
+and gate evidence. Do not return message contents or credentials.

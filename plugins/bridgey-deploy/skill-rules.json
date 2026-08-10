@@ -8,8 +8,8 @@
       "priority": "medium",
       "activationHint": "Skill('bridgey-deploy:deploy')",
       "promptTriggers": {
-        "keywords": ["remote deploy", "deploy agent", "deploy persona", "deploy persona to cloud", "remote server", "deploy to server", "run agent remotely", "headless agent", "24/7 agent"],
-        "intentPatterns": ["(deploy|run|set up|install).*?(remote|server|vps|headless)", "(agent|persona).*?(remote|server|deploy|headless)", "run.*?24.?7", "always.?on.*?(agent|persona)"]
+        "keywords": ["deploy agent", "deploy persona", "deploy persona to cloud", "remote server", "deploy to server", "run agent remotely", "headless agent", "24/7 agent"],
+        "intentPatterns": ["(deploy\\b|run|set up|install).*?(remote|server|vps|headless)", "(remote|server|vps|headless).*?deploy\\b", "(agent|persona).*?(remote|server|deploy|headless)", "run.*?24.?7", "always.?on.*?(agent|persona)"]
       },
       "fileTriggers": { "pathPatterns": [], "contentPatterns": [] }
     },

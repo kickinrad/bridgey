@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 3,
+  "component": "bridgey-deploy",
+  "canonicalRuntime": "claude-code",
+  "residency": {
+    "claude-code": "on-demand",
+    "codex": "unsupported"
+  },
+  "portableSkills": ["deploy", "remote-status", "sync"],
+  "knowledgeBoundary": "Remote Bridgey deployment procedure only. Hosts, credentials, Coolify state, container identities, and live topology remain runtime-owned.",
+  "executableDependencies": [
+    {
+      "id": "bridgey",
+      "kind": "local-plugin",
+      "source": "bridgey/bridgey",
+      "pin": "0.9.6",
+      "required": true,
+      "capabilities": ["A2A application being deployed"]
+    }
+  ],
+  "runtimes": {
+    "claude-code": {
+      "status": "native",
+      "skills": true,
+      "hooks": {
+        "status": "native",
+        "behavior": "unregistered sync-reminder snippet"
+      }
+    },
+    "codex": {
+      "status": "unsupported",
+      "reason": "The deploy and sync procedures require a safety rewrite before any Codex projection; legacy credential copying and destructive synchronization are not portable."
+    },
+    "gemini-cli": {
+      "status": "unsupported",
+      "reason": "No safe deployment adapter is authored."
+    },
+    "kimi-code": {
+      "status": "unsupported",
+      "reason": "No safe deployment adapter is authored."
+    }
+  }
+}

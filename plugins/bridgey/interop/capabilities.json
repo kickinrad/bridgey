@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 3,
+  "component": "bridgey",
+  "canonicalRuntime": "claude-code",
+  "residency": {
+    "claude-code": "global",
+    "codex": "unsupported"
+  },
+  "portableSkills": ["bridgey"],
+  "knowledgeBoundary": "Bridgey procedure only. Live identities, peers, credentials, routes, daemon state, and host configuration remain runtime-owned.",
+  "runtimeDependencies": [
+    {
+      "id": "claude-channels",
+      "kind": "runtime-capability",
+      "required": true,
+      "capabilities": ["channel registration", "inbound message delivery"]
+    },
+    {
+      "id": "bridgey-daemon",
+      "kind": "local-application",
+      "required": true,
+      "capabilities": ["A2A transport", "peer registry", "message persistence"]
+    }
+  ],
+  "runtimes": {
+    "claude-code": {
+      "status": "native",
+      "skills": true,
+      "mcp": "Claude Channels server"
+    },
+    "codex": {
+      "status": "unsupported",
+      "reason": "The active plugin front door depends on Claude Code Channels; no tested Codex channel or MCP adapter is authored."
+    },
+    "gemini-cli": {
+      "status": "unsupported",
+      "reason": "No tested channel adapter is authored."
+    },
+    "kimi-code": {
+      "status": "unsupported",
+      "reason": "No tested channel adapter is authored."
+    }
+  }
+}

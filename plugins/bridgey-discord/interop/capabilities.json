@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 3,
+  "component": "bridgey-discord",
+  "canonicalRuntime": "claude-code",
+  "residency": {
+    "claude-code": "persona-project",
+    "codex": "unsupported"
+  },
+  "portableSkills": ["access", "configure"],
+  "knowledgeBoundary": "Discord transport procedure only. Guilds, channels, identities, credentials, routes, and bot health remain runtime-owned.",
+  "executableDependencies": [
+    {
+      "id": "bridgey",
+      "kind": "local-plugin",
+      "source": "bridgey/bridgey",
+      "pin": "0.9.6",
+      "required": true,
+      "capabilities": ["A2A daemon and transport registry"]
+    }
+  ],
+  "runtimes": {
+    "claude-code": {
+      "status": "native",
+      "skills": true,
+      "hooks": {
+        "status": "native",
+        "event": "SessionStart",
+        "behavior": "read-only dependency, bundle, and bot-health preflight"
+      }
+    },
+    "codex": {
+      "status": "unsupported",
+      "reason": "The transport is scoped to Bridgey's Claude Channels runtime; no Codex skill or preflight adapter is authored."
+    },
+    "gemini-cli": {
+      "status": "unsupported",
+      "reason": "No transport adapter is authored."
+    },
+    "kimi-code": {
+      "status": "unsupported",
+      "reason": "No transport adapter is authored."
+    }
+  }
+}
